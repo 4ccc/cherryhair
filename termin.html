@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termin vereinbaren – Cherry Hair &amp; Beauty</title>
+<meta name="description" content="Freie Termine sehen und direkt buchen – Cherry Hair &amp; Beauty, Mönchengladbach.">
+<style>
+:root{--blush:#f8ece9;--rose:#b23a5b;--wine:#4a1427;--ink:#2a1a1f;--muted:#8a6f77;--line:#e8d3cf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;background:var(--blush);color:var(--ink);line-height:1.6}
+.serif{font-family:ui-serif,"New York",Georgia,serif}
+.demo{background:#fff3bf;color:#5c4400;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:24px}
+.logo{font-size:22px;font-style:italic;text-decoration:none;color:var(--ink)}
+.logo b{color:var(--rose);font-weight:400}
+.back{color:var(--ink);font-size:14px;text-decoration:none}
+h1{font-size:clamp(36px,5vw,56px);font-weight:400;line-height:1.05}
+.lead{color:var(--muted);margin:10px 0 28px}
+.progress{display:flex;gap:8px;margin-bottom:24px}
+.progress i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.progress i.on{background:var(--rose)}
+.card{background:#fff;border-radius:28px;padding:32px;box-shadow:0 30px 60px -40px rgba(74,20,39,.35);margin-bottom:20px}
+.card h2{font-size:24px;font-weight:400;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.card h2 span{width:30px;height:30px;border-radius:50%;background:var(--blush);color:var(--rose);font-family:-apple-system,sans-serif;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.svc{border:1px solid var(--line);background:#fff;border-radius:18px;padding:16px;text-align:left;font:inherit;cursor:pointer;color:var(--ink)}
+.svc b{display:block;font-weight:600}
+.svc small{color:var(--muted)}
+.svc.on{border-color:var(--wine);background:var(--wine);color:#fff}.svc.on small{color:#e7c9d2}
+.cal{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+.cal>*{min-width:0}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mhead b{font-size:20px;font-weight:400}
+.nav{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;color:var(--ink)}
+.nav:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.wd{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding:4px 0}
+.d{aspect-ratio:1;border-radius:12px;border:0;background:transparent;font:inherit;font-size:15px;color:#cdb8bd;position:relative;cursor:default}
+.d.free{background:var(--blush);color:var(--ink);cursor:pointer}
+.d.free:after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;border-radius:50%;background:#2f9e5b;transform:translateX(-50%)}
+.d.few:after{background:#e0a100}
+.d.full{color:#c9b3b9;text-decoration:line-through}
+.d.on{background:var(--rose)!important;color:#fff!important}.d.on:after{background:#fff!important}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.times h3{font-weight:400;font-size:18px;margin-bottom:12px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 4px;font:inherit;cursor:pointer;color:var(--ink)}
+.slot:hover{border-color:var(--rose)}
+.slot.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.empty{color:var(--muted);font-size:15px;background:var(--blush);border-radius:16px;padding:18px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .full{grid-column:1/-1}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+input,textarea{font:inherit;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.check input{width:auto;margin-top:4px}
+.bar{position:sticky;bottom:12px;background:var(--wine);color:#fff;border-radius:22px;padding:14px 14px 14px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:0 16px 40px -16px rgba(74,20,39,.6);margin-bottom:28px}
+.bar p{font-size:14px;color:#e7c9d2}
+.bar b{color:#fff;display:block;font-size:15px}
+.btn{display:inline-block;background:#fff;color:var(--wine);text-decoration:none;padding:14px 24px;border-radius:999px;font-size:15px;font-weight:600;border:0;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.w{background:var(--wine);color:#fff}
+.btn.o{background:transparent;color:var(--wine);border:1px solid var(--wine)}
+.done{display:none;text-align:center;padding:48px 28px}
+.done .tick{width:72px;height:72px;border-radius:50%;background:#effaf3;color:#1f8a4c;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.done h2{font-size:38px;font-weight:400;justify-content:center;margin-bottom:8px}
+.recap{background:var(--blush);border-radius:20px;padding:18px 22px;max-width:420px;margin:22px auto;text-align:left}
+.recap p{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px}
+.recap p span{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);text-align:center;padding:0 0 40px}
+@media(max-width:760px){.cal,.form{grid-template-columns:1fr}.card{padding:22px;border-radius:24px}.bar{flex-direction:column;align-items:stretch;text-align:center;padding:14px}.slots{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:380px){.slots{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo">Demo – belegte Zeiten sind Beispiele. In der fertigen Version kommt hier die echte Belegung.</div>
+<header><div class="wrap"><a class="logo serif" href="index.html"><b>Cherry</b> Hair &amp; Beauty</a><a class="back" href="index.html">← Zurück</a></div></header>
+<main class="wrap" id="flow">
+<h1 class="serif">Termin vereinbaren</h1>
+<p class="lead">Wähle deine Leistung und einen freien Termin – lieber persönlich? <a href="tel:+491725997199" style="color:var(--rose)">0172 5997199</a></p>
+<div class="progress"><i id="p1" class="on"></i><i id="p2"></i><i id="p3"></i></div>
+
+<section class="card">
+<h2 class="serif"><span>1</span>Leistung</h2>
+<div class="svcs" id="svcs"></div>
+</section>
+
+<section class="card">
+<h2 class="serif"><span>2</span>Datum &amp; Uhrzeit</h2>
+<div class="cal">
+<div>
+<div class="mhead"><button class="nav" id="prev" aria-label="Vorheriger Monat">‹</button><b class="serif" id="mon"></b><button class="nav" id="next" aria-label="Nächster Monat">›</button></div>
+<div class="grid" id="grid"></div>
+<div class="legend"><span><i style="background:#2f9e5b"></i>frei</span><span><i style="background:#e0a100"></i>nur noch wenige</span><span><i style="background:#cdb8bd"></i>ausgebucht / geschlossen</span></div>
+</div>
+<div class="times">
+<h3 class="serif" id="dayTitle">Wähle einen Tag</h3>
+<div id="slots"><div class="empty">Tippe im Kalender auf einen Tag mit grünem Punkt, um die freien Uhrzeiten zu sehen.</div></div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2 class="serif"><span>3</span>Deine Daten</h2>
+<div class="form">
+<div><label for="fn">Vorname &amp; Name *</label><input id="fn" autocomplete="name"></div>
+<div><label for="ph">Telefon *</label><input id="ph" type="tel" autocomplete="tel"></div>
+<div class="full"><label for="em">E-Mail *</label><input id="em" type="email" autocomplete="email"></div>
+<div class="full"><label for="nt">Wünsche oder Fragen</label><textarea id="nt" rows="3" placeholder="z. B. Haarlänge, Wunschfarbe, Allergien"></textarea></div>
+<label class="check full"><input type="checkbox" id="ok"> Ich bin einverstanden, dass meine Angaben zur Terminvereinbarung genutzt werden.</label>
+</div>
+</section>
+
+<div class="bar">
+<div><b id="sumA">Noch kein Termin gewählt</b><p id="sumB">Leistung, Tag und Uhrzeit auswählen</p></div>
+<button class="btn" id="go" disabled>Termin buchen</button>
+</div>
+</main>
+
+<main class="wrap">
+<section class="card done" id="done">
+<div class="tick">✓</div>
+<h2 class="serif">Termin angefragt!</h2>
+<p style="color:var(--muted)">Danke! Du bekommst gleich eine Bestätigung per E-Mail.</p>
+<div class="recap" id="recap"></div>
+<a class="btn w" href="index.html">Zur Startseite</a> &nbsp; <button class="btn o" id="again">Weiteren Termin buchen</button>
+</section>
+</main>
+<p class="note">Demo-Ansicht: Es wird noch nichts gespeichert oder verschickt.</p>
+
+<script>
+const services=[["Haarschnitt",60,"ab __ €"],["Farbe & Strähnen",120,"ab __ €"],["Keratin-Behandlung",150,"ab __ €"],["Styling",60,"ab __ €"],["Beratung",30,"kostenlos"]];
+const hours={2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:[9,14]};
+const MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const WD=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+const $=id=>document.getElementById(id);
+const fmt=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const dur=m=>m<60?m+" Min.":(m%60?String(m/60).replace(".",",")+" Std.":m/60+" Std.");
+const today=new Date();today.setHours(0,0,0,0);
+let S=0,sel=null,T=null,view=new Date(today.getFullYear(),today.getMonth(),1);
+function h(s){let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return x}
+function busy(d,m){return h(d.toDateString()+"|"+m)%3===0}
+function freeSlots(d){
+  const o=hours[d.getDay()];if(!o||d<=today)return[];
+  const len=services[S][1],r=[];
+  for(let m=o[0]*60;m+len<=o[1]*60;m+=30){let f=true;for(let k=m;k<m+len;k+=30)if(busy(d,k))f=false;if(f)r.push(m)}
+  return r;
+}
+services.forEach(([n,m,p],i)=>{const b=document.createElement("button");b.className="svc"+(i===S?" on":"");b.innerHTML="<b>"+n+"</b><small>"+dur(m)+" · "+p+"</small>";b.onclick=()=>{S=i;T=null;[...$("svcs").children].forEach((x,j)=>x.classList.toggle("on",j===i));drawCal();drawSlots();sum()};$("svcs").appendChild(b)});
+function drawCal(){
+  const g=$("grid");g.innerHTML="";
+  ["Mo","Di","Mi","Do","Fr","Sa","So"].forEach(w=>{const e=document.createElement("div");e.className="wd";e.textContent=w;g.appendChild(e)});
+  $("mon").textContent=MON[view.getMonth()]+" "+view.getFullYear();
+  $("prev").disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+  const first=(view.getDay()+6)%7;for(let i=0;i<first;i++)g.appendChild(document.createElement("div"));
+  const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(let i=1;i<=n;i++){
+    const d=new Date(view.getFullYear(),view.getMonth(),i),b=document.createElement("button"),fs=freeSlots(d);
+    b.className="d";b.textContent=i;
+    if(fs.length){b.classList.add("free");if(fs.length<=3)b.classList.add("few");b.onclick=()=>{sel=d;T=null;drawCal();drawSlots();sum()}}
+    else if(hours[d.getDay()]&&d>today)b.classList.add("full");
+    if(sel&&d.getTime()===sel.getTime())b.classList.add("on");
+    g.appendChild(b);
+  }
+}
+function drawSlots(){
+  const box=$("slots");
+  if(!sel){$("dayTitle").textContent="Wähle einen Tag";return}
+  $("dayTitle").textContent=WD[sel.getDay()]+", "+sel.getDate()+". "+MON[sel.getMonth()];
+  const fs=freeSlots(sel);
+  if(!fs.length){box.innerHTML='<div class="empty">Für diese Leistung ist an dem Tag nichts mehr frei – wähle einen anderen Tag.</div>';return}
+  box.innerHTML='<div class="slots"></div>';
+  fs.forEach(m=>{const b=document.createElement("button");b.className="slot"+(T===m?" on":"");b.textContent=fmt(m);b.onclick=()=>{T=m;drawSlots();sum()};box.firstChild.appendChild(b)});
+}
+function valid(){return $("fn").value.trim()&&$("ph").value.trim()&&/\S+@\S+\.\S+/.test($("em").value)&&$("ok").checked}
+function sum(){
+  const step=T===null?(sel?2:1):3;
+  ["p1","p2","p3"].forEach((p,i)=>$(p).classList.toggle("on",i<step));
+  if(sel&&T!==null){$("sumA").textContent=services[S][0]+" · "+fmt(T)+" Uhr";$("sumB").textContent=WD[sel.getDay()]+", "+sel.toLocaleDateString("de-DE")+" · "+dur(services[S][1])}
+  else{$("sumA").textContent=services[S][0];$("sumB").textContent=sel?"Jetzt eine Uhrzeit wählen":"Jetzt einen Tag im Kalender wählen"}
+  $("go").disabled=!(sel&&T!==null&&valid());
+}
+["fn","ph","em","ok"].forEach(i=>$(i).addEventListener("input",sum));$("ok").addEventListener("change",sum);
+$("prev").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()};
+$("next").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()};
+$("go").onclick=()=>{
+  $("recap").innerHTML="<p><span>Leistung</span><b>"+services[S][0]+"</b></p><p><span>Datum</span><b>"+sel.toLocaleDateString("de-DE")+"</b></p><p><span>Uhrzeit</span><b>"+fmt(T)+" – "+fmt(T+services[S][1])+" Uhr</b></p><p><span>Name</span><b></b></p>";
+  $("recap").lastChild.querySelector("b").textContent=$("fn").value.trim();
+  $("flow").style.display="none";$("done").style.display="block";window.scrollTo(0,0);
+};
+$("again").onclick=()=>{sel=null;T=null;$("done").style.display="none";$("flow").style.display="block";drawCal();drawSlots();sum();$("slots").innerHTML='<div class="empty">Tippe im Kalender auf einen Tag mit grünem Punkt, um die freien Uhrzeiten zu sehen.</div>'};
+drawCal();sum();
+</script>
+</body>
+</html>
